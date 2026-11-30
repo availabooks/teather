@@ -27,7 +27,7 @@ Read `README.md` first for how Teather works, and `public/integrate.md` for the 
 
 ## Sites that use Teather
 
-**AvailaBooks** is the main one. Its workspace is `F:/code/availabooks-platform/availabooks`: the platform app is in `app/`
+**AvailaBooks** is the main one. Its workspace is `F:/code/ed-tech/availabooks`: the platform app is in `app/`
 and the reader-side synced-storage script is in `tools/system-files/dev/synced-storage.js`. Both are separate Git repos.
 `.claude/settings.json` here adds that workspace as an extra working directory. Start cross-repo sessions from the
 AvailaBooks workspace. Its `CLAUDE.md` maps the repos and describes how to deploy them in order.

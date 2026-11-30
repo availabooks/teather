@@ -17,8 +17,9 @@ export function authUrl(env: Env, redirectUri: string, state: string, loginHint?
     response_type: "code",
     scope: SCOPES.join(" "),
     access_type: "offline",
-    // Always ask, so Google always returns a refresh token.
-    prompt: "consent",
+    // Always ask, so Google always returns a refresh token, and always show the account chooser, so someone whose
+    // first choice a site turned down can pick another account.
+    prompt: "consent select_account",
     include_granted_scopes: "true",
     state,
   });

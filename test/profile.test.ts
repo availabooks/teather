@@ -1,6 +1,17 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { idTokenClaims } from "../src/google";
+import { authUrl, idTokenClaims } from "../src/google";
+import type { Env } from "../src/env";
+
+describe("authUrl", () => {
+  it("always asks for consent and shows Google's account chooser, pre-selecting a hint", () => {
+    const env = { GOOGLE_CLIENT_ID: "client" } as Env;
+    const url = new URL(authUrl(env, "https://t.example/auth/callback", "state", "a@b.c"));
+    expect(url.searchParams.get("prompt")).toBe("consent select_account");
+    expect(url.searchParams.get("login_hint")).toBe("a@b.c");
+    expect(new URL(authUrl(env, "https://t.example/auth/callback", "state")).searchParams.has("login_hint")).toBe(false);
+  });
+});
 
 function fakeIdToken(claims: object): string {
   const b64 = Buffer.from(JSON.stringify(claims), "utf8").toString("base64url");

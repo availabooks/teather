@@ -63,6 +63,22 @@ export const SITES: Site[] = [
     contact: "https://www.loomination.org",
     version: 1,
   },
+  // AvailaBooks is moving from availabooks.com to availabooks.org. Remove the .com entry once that site is off.
+  {
+    host: "availabooks.org",
+    origins: [
+      "https://availabooks.org",
+      "https://app.availabooks.org",
+      "https://dev.availabooks.org",
+      "https://local.availabooks.org:2732",
+    ],
+    url: "https://availabooks.org",
+    contact: "https://availabooks.org",
+    ...availabooksSite(),
+    serverKeys: [
+      { kid: "availabooks-org-server-2026-12-04-bf0882", kty: "OKP", crv: "Ed25519", x: "k5lo7n9L0Kp9rnCl9upQz80__WpQHxZ83Y4c5ljwo5g" },
+    ],
+  },
   {
     host: "availabooks.com",
     origins: [
@@ -72,8 +88,19 @@ export const SITES: Site[] = [
       "https://local.availabooks.com:2732",
       "https://availabook.blogspot.com",
     ],
-    name: "AvailaBooks",
     url: "https://availabooks.com",
+    contact: "https://availabooks.com",
+    ...availabooksSite(),
+    serverKeys: [
+      { kid: "availabooks-server-2026-11-06-b42db5", kty: "OKP", crv: "Ed25519", x: "NRtSpG3Neio9CLDOk8693O7qM_FeMshxjqP2ZqVBhyg" },
+    ],
+  },
+];
+
+/** What AvailaBooks' .com and .org entries share. */
+function availabooksSite(): Omit<Site, "host" | "origins" | "url" | "contact" | "serverKeys"> {
+  return {
+    name: "AvailaBooks",
     description:
       "AvailaBooks publishes free online textbooks and runs courses that use them. Signing in to Teather is how you sign in to AvailaBooks, so AvailaBooks learns your name, email address and Google photo. Your photo is shown to other readers next to notes you share and on your public page, unless you choose to show your initial instead (on your AvailaBooks profile page). It saves your reading settings, notes and highlights here. If you teach a course, that course's settings, class list, grades and students' finished work are kept here too.",
     stores: [
@@ -87,11 +114,7 @@ export const SITES: Site[] = [
       "If you teach a course, the \"courses\" folder is the main copy of its settings, class list and grades. AvailaBooks keeps a working copy, but deleting the folder or taking back AvailaBooks' access means changes stop reaching your Drive.",
       "The \"notes\" folder is the only copy of your private notes and highlights: AvailaBooks doesn't keep them. If you delete it, they are gone. Note sets you share with other readers or with a course are also kept by AvailaBooks, so they can be shown to them.",
     ],
-    contact: "https://availabooks.com",
     version: 5,
-    serverKeys: [
-      { kid: "availabooks-server-2026-11-06-b42db5", kty: "OKP", crv: "Ed25519", x: "NRtSpG3Neio9CLDOk8693O7qM_FeMshxjqP2ZqVBhyg" },
-    ],
     serverAccess: {
       summary:
         "AvailaBooks keeps your notes and highlights, and the courses you teach, in your Teather folder. Notes can be written from any device, and students submit work and earn grades when you aren't online, so AvailaBooks' server needs to save those to your folder for you.",
@@ -105,8 +128,8 @@ export const SITES: Site[] = [
         "it reads these files back, including any changes you make to them in Drive",
       ],
     },
-  },
-];
+  };
+}
 
 /** Used for any http://localhost or 127.0.0.1 origin when DEV is "1". */
 export const DEV_SITE: Site = {

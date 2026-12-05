@@ -1,9 +1,10 @@
 import { HttpError, json } from "../../../src/env";
 import { requireSite, route, type Ctx } from "../../../src/http";
-import { checkFilePath, MAX_FILE_BYTES, Store, writeConditions } from "../../../src/store";
+import { checkDirPath, checkFilePath, MAX_FILE_BYTES, Store, writeConditions } from "../../../src/store";
 
 /**
  * GET    /api/files          list the files in this site's folder
+ * GET    /api/files?dir=a/b  one folder: {files (with version), folders}
  * GET    /api/files/:path    download one ("notes.txt" or "courses/abc/roster.json")
  * PUT    /api/files/:path    save one (raw body; optional If-Unmodified-Since, If-Match, If-None-Match: *)
  * DELETE /api/files/:path    move one to the student's Drive trash (optional If-Match)
@@ -20,7 +21,9 @@ export const onRequestGet = route(async (ctx) => {
   const path = filePath(ctx);
   const store = await Store.open(ctx.env, session.sub);
   try {
-    return path ? await store.getFile(site, path) : json({ files: await store.listFiles(site) });
+    if (path) return await store.getFile(site, path);
+    const dir = new URL(ctx.request.url).searchParams.get("dir");
+    return json(dir === null ? { files: await store.listFiles(site) } : await store.listDir(site, checkDirPath(dir)));
   } finally {
     await store.save();
   }

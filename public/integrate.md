@@ -177,12 +177,13 @@ For large or binary data. Signed-in only: check `Teather.isSignedIn()` first, or
 await Teather.files.put("export-2026-11.json", JSON.stringify(data), { contentType: "application/json" });
 const blob = await Teather.files.get("export-2026-11.json"); // a Blob; use await blob.text() for text
 const list = await Teather.files.list(); // [{ name, size, modifiedTime, contentType }]
+const { files, folders } = await Teather.files.listDir("drafts"); // one folder; files carry `version`
 await Teather.files.remove("export-2026-11.json"); // moves it to the user's Drive trash
 ```
 
 - Names: letters, digits, `.`, `_` and `-`, up to 100 characters. A name can also be a path of up to 5 such names
   joined by `/`, such as `drafts/ch1.json`; Teather makes the folders. At the top level, `README.md`, `state.json` and
-  names starting with `state.broken-` are reserved. `files.list()` lists only the top level.
+  names starting with `state.broken-` are reserved. `files.list()` lists only the top level; `files.listDir("a/b")` lists one folder (`""` for the top) with each file's `version` and the names of its subfolders.
 - `put` accepts a Blob, ArrayBuffer, typed array or string, up to 10 MB, and resolves to the file's metadata.
 - To avoid overwriting a newer copy from another device, pass the `version` you last saw:
   `put(name, data, { ifMatch: file.version })`, or `{ ifNoneMatch: "*" }` to only create a new file. The older
@@ -342,6 +343,7 @@ declare global {
       signOut(opts?: { keepLocal?: boolean }): Promise<void>;
       files: {
         list(): Promise<TeatherFile[]>;
+        listDir(dir: string): Promise<{ files: TeatherFile[]; folders: string[] }>;
         get(name: string): Promise<Blob>;
         put(name: string, data: Blob | ArrayBuffer | ArrayBufferView | string,
             opts?: { contentType?: string; ifUnmodifiedSince?: string; ifMatch?: string; ifNoneMatch?: "*" }): Promise<TeatherFile>;

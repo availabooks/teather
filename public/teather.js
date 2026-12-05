@@ -22,11 +22,12 @@
   var pushDelay = 1000;
   var FOCUS_PULL_MS = 15000;
   var SIGNIN_TIMEOUT = 5 * 60 * 1000;
+  var PROFILE_MS = 24 * 60 * 60 * 1000; // a changed Google name or photo shows up within a day
 
   var base = DEFAULT_BASE;
   var prefix = "teather:";
   var started = false;
-  var meta = { token: null, email: null, name: null, picture: null, host: null, dirty: {}, lastPull: 0 };
+  var meta = { token: null, email: null, name: null, picture: null, host: null, dirty: {}, lastPull: 0, profileAt: 0 };
   var status = "signed-out";
   var listeners = { change: [], auth: [], status: [] };
   var pushTimer = null;
@@ -71,7 +72,7 @@
       if (m && typeof m === "object") {
         meta = {
           token: m.token || null, email: m.email || null, name: m.name || null, picture: m.picture || null,
-          host: m.host || null, dirty: m.dirty || {}, lastPull: m.lastPull || 0,
+          host: m.host || null, dirty: m.dirty || {}, lastPull: m.lastPull || 0, profileAt: m.profileAt || 0,
         };
       }
     } catch (e) { /* keep defaults */ }
@@ -237,7 +238,7 @@
         emit("change", { key: k, value: undefined, source: "signout" });
       });
     }
-    meta = { token: null, email: null, name: null, picture: null, host: null, dirty: keepLocal ? meta.dirty : {}, lastPull: 0 };
+    meta = { token: null, email: null, name: null, picture: null, host: null, dirty: keepLocal ? meta.dirty : {}, lastPull: 0, profileAt: 0 };
     saveMeta();
     setStatus("signed-out");
     if (hadUser) emit("auth", null);
@@ -248,6 +249,8 @@
     if (!meta.token) return;
     var me = await api("GET", "/api/me");
     if (!meta.token) return;
+    meta.profileAt = Date.now();
+    saveMeta();
     if (me.email !== meta.email || me.name !== meta.name || me.picture !== meta.picture) {
       meta.email = me.email;
       meta.name = me.name || null;
@@ -305,7 +308,7 @@
       if (meta.token) {
         setStatus("syncing");
         readyPromise = pull().catch(noop);
-        refreshProfile().catch(noop);
+        if (Date.now() - meta.profileAt > PROFILE_MS) refreshProfile().catch(noop);
       }
       global.addEventListener("focus", function () {
         if (meta.token && Date.now() - meta.lastPull > FOCUS_PULL_MS) pull().catch(noop);
@@ -437,6 +440,14 @@
     /** Other files in this site's folder (for example encrypted work). Signed-in only. */
     files: {
       list: async function () { requireSignIn(); return (await api("GET", "/api/files")).files; },
+      /**
+       * One folder of this site's folder, such as "notes/my-book" ("" for the top). Resolves to
+       * {files, folders}: files carry `version` for ifMatch; folders are names.
+       */
+      listDir: async function (dir) {
+        requireSignIn();
+        return api("GET", "/api/files?dir=" + encodeURIComponent(String(dir || "")));
+      },
       /** Resolves to a Blob. */
       get: async function (name) {
         requireSignIn();
@@ -486,6 +497,7 @@
         meta.name = payload.name || null;
         meta.picture = payload.picture || null;
         meta.host = payload.host;
+        meta.profileAt = Date.now();
         saveMeta();
         setStatus("syncing");
         emit("auth", Teather.user());

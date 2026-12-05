@@ -71,6 +71,8 @@ export const SITES: Site[] = [
       "https://app.availabooks.org",
       "https://dev.availabooks.org",
       "https://local.availabooks.org:2732",
+      // each book's beta on GitHub Pages (availabooks.github.io/<book>/); every repo in the org is ours
+      "https://availabooks.github.io",
     ],
     url: "https://availabooks.org",
     contact: "https://availabooks.org",

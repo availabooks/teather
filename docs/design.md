@@ -27,7 +27,7 @@ site ── teather.js ── popup ──> /auth/start ──> Google sign-in �
 ```
 
 - **Local first.** Values live in the browser's localStorage at once and sync to Drive about a second later once the person signs in. Before sign-in everything still works in that browser; on first sign-in it is uploaded.
-- **Key-value items** (`Teather.get/set/remove/keys/all`) are kept in `state.json` as `{ key: { value, updatedAt } }`, merged key by key, newest wins. The same shape is used by AvailaBooks' synced storage and is the data model of the [User-Held Store Specification](https://github.com/theGove/ed-tech-design/blob/master/user-held-store-spec.md). Limits: 256 KB per value, 5 MB per site.
+- **Key-value items** (`Teather.get/set/remove/keys/all`) are kept in `state.json` as `{ key: { value, updatedAt } }`, merged key by key, newest wins. The same shape is used by AvailaBooks' synced storage and is the data model of the [User-Held Store Specification](https://github.com/technology-learning-company/ed-tech-design/blob/master/user-held-store-spec.md). Limits: 256 KB per value, 5 MB per site.
 - **Files** (`Teather.files.put/get/list/remove`, `files.listDir`) need sign-in. Limit: 10 MB per file. Last write wins, or a site can use `ifUnmodifiedSince`.
 - **One folder per site.** A site's session works only for its own folder.
 - **READMEs.** Teather writes a `README.md` in the Teather folder and in each site's folder, from each site's text in `src/sites.ts`. It tells the person what the folder is for and how to remove it safely. When a site's text changes, its `version` is bumped so the READMEs are rewritten.
@@ -49,8 +49,8 @@ Two optional features let a site use Teather as more than storage:
 
 ## How it fits the other projects
 
-- **[User-Held Store Specification](https://github.com/theGove/ed-tech-design/blob/master/user-held-store-spec.md).** Teather is the planned second store, next to useMyCloud. To conform it needs a client interface over its existing library, per-site areas (it has them), share links, and export and import; files and AI are likely optional. A browser-library store over Google Drive is deliberately different from useMyCloud's hub, which tests that the core isn't one company's API.
-- **[Free Study Tools](https://github.com/theGove/ed-tech-design/blob/master/free-study-tools.md).** Google sign-in through Teather stays, for now, as the second free option for AvailaBooks students, alongside a useMyCloud hub.
+- **[User-Held Store Specification](https://github.com/technology-learning-company/ed-tech-design/blob/master/user-held-store-spec.md).** Teather is the planned second store, next to useMyCloud. To conform it needs a client interface over its existing library, per-site areas (it has them), share links, and export and import; files and AI are likely optional. A browser-library store over Google Drive is deliberately different from useMyCloud's hub, which tests that the core isn't one company's API.
+- **[Free Study Tools](https://github.com/technology-learning-company/ed-tech-design/blob/master/free-study-tools.md).** Google sign-in through Teather stays, for now, as the second free option for AvailaBooks students, alongside a useMyCloud hub.
 - **AvailaBooks.** The main site. Its platform app is the repo `availabooks/app`, and the reader's synced-storage script is `tools/system-files/dev/synced-storage.js` in `availabooks/book-tools`.
 - **[Signed scores](signed-scores.md).** Design notes, not built: scores students keep in their Teather folder that they can't forge and instructors can gather.
 

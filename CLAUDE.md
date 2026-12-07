@@ -44,7 +44,8 @@ project, copies of all their docs (`projects/<name>/`) and the specs they share.
 
 **AvailaBooks** is the main one. Its platform app is the repo `availabooks/app`, and the reader-side synced-storage
 script is `tools/system-files/dev/synced-storage.js` in `availabooks/book-tools`. If you have a local clone of either,
-`.claude/settings.json` here can add it as an extra working directory; don't assume one exists. The AvailaBooks
+add it as an extra working directory in your own `.claude/settings.local.json` (not committed;
+`permissions.additionalDirectories`); don't assume one exists. The AvailaBooks
 workspace's `CLAUDE.md` maps its repos and describes how to deploy them in order.
 
 ## Ongoing design

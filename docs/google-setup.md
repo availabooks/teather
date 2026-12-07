@@ -60,7 +60,7 @@ Open **Clients → Create client**.
   - `http://localhost:8788/auth/callback` (for local development)
 - Authorized JavaScript origins: **leave empty.** That setting is for apps whose web pages get tokens from Google
   directly in the browser. In Teather, the server gets the tokens after Google redirects to `/auth/callback`, so only the
-  redirect URIs matter. Sites that use Teather, such as Loomination, never talk to Google; [src/sites.ts](../src/sites.ts)
+  redirect URIs matter. Sites that use Teather, such as Loomination, never talk to Google; [src/sites.ts](https://github.com/availabooks/teather/blob/main/src/sites.ts)
   controls which sites are allowed.
 
 Copy the **Client ID** and **Client secret**.

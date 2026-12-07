@@ -2,6 +2,21 @@
 
 Read `README.md` first for how Teather works, and `public/integrate.md` for the API that sites use.
 
+<!-- ed-tech-family:start -->
+## Project family
+
+This project is one of several that work together. Its design docs are in `docs/` (start with `docs/design.md`); edit
+them here, and a GitHub Action copies them to the `theGove/ed-tech-design` repo. That repo holds the map of every
+project, copies of all their docs (`projects/<name>/`) and the specs they share.
+
+- The developer's clone of ed-tech-design is at the path in the `ED_TECH_DESIGN` environment variable. If it isn't
+  set, ask the developer; they can clone it with `gh repo clone theGove/ed-tech-design` and set the variable.
+- Run `git pull` there before reading. Read its `README.md` before work that touches another project, and its
+  `CONVENTIONS.md` before changing docs.
+- Never edit its `projects/` folder; edit docs in their own repo.
+- Link to other repos with GitHub URLs, never local paths. Don't assume any other repo is cloned.
+<!-- ed-tech-family:end -->
+
 ## Commands
 
 - `npm test`: unit tests
@@ -27,12 +42,12 @@ Read `README.md` first for how Teather works, and `public/integrate.md` for the 
 
 ## Sites that use Teather
 
-**AvailaBooks** is the main one. Its workspace is `F:/code/ed-tech/availabooks`: the platform app is in `app/`
-and the reader-side synced-storage script is in `tools/system-files/dev/synced-storage.js`. Both are separate Git repos.
-`.claude/settings.json` here adds that workspace as an extra working directory. Start cross-repo sessions from the
-AvailaBooks workspace. Its `CLAUDE.md` maps the repos and describes how to deploy them in order.
+**AvailaBooks** is the main one. Its platform app is the repo `availabooks/app`, and the reader-side synced-storage
+script is `tools/system-files/dev/synced-storage.js` in `availabooks/book-tools`. If you have a local clone of either,
+`.claude/settings.json` here can add it as an extra working directory; don't assume one exists. The AvailaBooks
+workspace's `CLAUDE.md` maps its repos and describes how to deploy them in order.
 
 ## Ongoing design
 
-`docs/signed-scores.md`: scores that students keep in their own Drive but can't forge, and that instructors can gather
-for a course.
+`docs/design.md` is Teather's design doc. `docs/signed-scores.md`: scores that students keep in their own Drive but
+can't forge, and that instructors can gather for a course.
